@@ -1,6 +1,6 @@
 ---
 import DinosaurService from "../../lib/dinosaur-service";
-import "../../../styles/global.css";
+import Base from "../../layout/base.astro";
 
 export async function getStaticPaths() {
   const dinosaursWithSlugs = DinosaurService.getDinosaursWithSlugs();
@@ -14,25 +14,16 @@ export async function getStaticPaths() {
 const { dinosaur } = Astro.props;
 ---
 
-<html lang="en">
-    <head>
-        <meta charset="utf-8" />
-        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-        <meta name="viewport" content="width=device-width" />
-        <meta name="generator" content={Astro.generator} />
-        <title>{dinosaur.name} - Dinosaur Directory</title>
-        <meta name="description" content={dinosaur.description} />
-		<link rel="stylesheet" href="https://demo-styles.deno.deno.net/styles.css">
-    </head>
-    <body class="dinosaur">
-        <main>
-            <h1>🦕 {dinosaur.name}</h1>
-            
-            <div class="info-card">
-                <p>{dinosaur.description}</p>
-            </div>
-            
-            <a href="/" class="btn-secondary">Back to Directory</a>
-        </main>
-    </body>
-</html>
+<Base>
+  <main class="flex flex-col gap-8 items-center max-w-3xl text-center">
+    <h1 class="text-4xl font-bold">🦕 {dinosaur.name}</h1>
+
+    <div class="bg-white p-6 rounded-lg shadow-md">
+      <p class="text-8xl">{dinosaur.description}</p>
+    </div>
+
+    <a href="/" class="bg-white p-6 rounded-lg text-blue-500 hover:underline"
+      >Back to Directory</a
+    >
+  </main>
+</Base>

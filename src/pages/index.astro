@@ -1,29 +1,27 @@
 ---
-import DinosaurService from "../lib/dinosaur-service"
-import "../../styles/global.css";
-
+import DinosaurService from "../lib/dinosaur-service";
+import "../styles/global.css";
+import Base from "../layout/base.astro";
 
 // Get all dinosaurs with slugs for linking
 const dinosaursWithSlugs = DinosaurService.getDinosaursWithSlugs();
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>🦕 Dinosaur Directory</h1>
-		<p>Click on any dinosaur name to learn more about it!</p>
-		<div class="dinosaur-list">
-			{dinosaursWithSlugs.map((dinosaur) => (
-				<a href={`/dinosaur/${dinosaur.slug}`} class="dinosaur-link">
-					{dinosaur.name}
-				</a>
-			))}
-		</div>
-	</body>
-</html>
+<Base>
+  <h1 class="my-5 text-4xl font-bold">🦕 Dinosaur Directory</h1>
+  <p class="my-5 text-lg bg-green-200 p-4 rounded-lg">
+    Click on any dinosaur name to learn more about it!
+  </p>
+  <div class="grid grid-cols-8 gap-4">
+    {
+      dinosaursWithSlugs.map((dinosaur) => (
+        <a
+          href={`/dinosaur/${dinosaur.slug}`}
+          class="bg-white rounded-lg p-4 text-center hover:bg-gray-200 transition"
+        >
+          {dinosaur.name}
+        </a>
+      ))
+    }
+  </div>
+</Base>
