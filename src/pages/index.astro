@@ -1,5 +1,10 @@
 ---
+import DinosaurService from "../lib/dinosaur-service"
+import "../../styles/global.css";
 
+
+// Get all dinosaurs with slugs for linking
+const dinosaursWithSlugs = DinosaurService.getDinosaursWithSlugs();
 ---
 
 <html lang="en">
@@ -11,6 +16,14 @@
 		<title>Astro</title>
 	</head>
 	<body>
-		<h1>Astro</h1>
+		<h1>🦕 Dinosaur Directory</h1>
+		<p>Click on any dinosaur name to learn more about it!</p>
+		<div class="dinosaur-list">
+			{dinosaursWithSlugs.map((dinosaur) => (
+				<a href={`/dinosaur/${dinosaur.slug}`} class="dinosaur-link">
+					{dinosaur.name}
+				</a>
+			))}
+		</div>
 	</body>
 </html>
